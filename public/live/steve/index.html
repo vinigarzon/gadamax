@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gurumba LIVE · Propuesta confidencial · Gadamax</title>
+<meta name="description" content="Propuesta confidencial de Gadamax.">
+<link rel="icon" href="/assets/images/brand-logo-gadamax.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D1321; --paper:#EDF0F6; --white:#FFFFFF; --rule:#C9D2E1; --rule-soft:#DEE4EE;
+  --muted:#5C6880; --faint:#8C99B2; --panel:#F7F9FC;
+  --cobalt:#1F3BE0; --cobalt-ink:#152BA8;
+  --gain:#0E8F76; --gain-soft:#DFF2ED; --flag:#B23A2E; --flag-soft:#F7E4E1;
+  /* Gurumba */
+  --g-noche:#06161D; --g-petroleo:#0B1F27; --g-panel:#0E2832; --g-panel2:#10343F;
+  --g-primary:#165a6e; --g-cian:#2aa3b9; --g-cian2:#77cec8; --g-verde:#8da020; --g-verde2:#64a671;
+  --g-texto:#E6F1F3; --g-suave:#9DB7BE; --g-tenue:#6C8A92; --g-linea:#1B3D48; --g-dark:#071114;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"Source Serif 4",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-firma:"Caveat","Segoe Script",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.ancho{max-width:1040px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--f-mono)}
+button{font-family:inherit;cursor:pointer}
+.oculto{display:none!important}
+
+/* ── cabecera común ── */
+header.top{background:var(--ink);color:#fff;padding:0 0 30px}
+.marcas{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #212B40;flex-wrap:wrap}
+.marca-g{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
+.marca-g img{width:26px;height:26px}
+.marca-g b{font-size:16px;font-weight:600}
+.marcas .x{color:#6E7B96;font-family:var(--f-mono);font-size:12px}
+.pill-logo{background:#fff;border-radius:999px;padding:5px 12px;display:flex;align-items:center}
+.pill-logo img{height:18px;width:auto;display:block}
+.marcas .para{margin-left:auto;font-size:11.5px;color:#6E7B96;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+header.top h1{font-size:clamp(22px,4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:28px;text-wrap:balance}
+header.top .sub{color:#A9B4CA;font-size:15.5px;margin-top:10px;max-width:58ch;font-family:var(--f-serif)}
+.pasos-top{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.pasos-top span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid #2A3550;color:#8592AD}
+.pasos-top span.on{background:#fff;color:var(--ink);border-color:#fff}
+.pasos-top span.ok{border-color:#2E6B5E;color:#7BC9B6}
+
+/* ── NDA ── */
+main.nda{padding:26px 0 70px}
+.estado-caja{padding:13px 16px;border-left:3px solid;margin-bottom:18px;font-size:14.5px;border-radius:0 2px 2px 0}
+.e-ok{background:var(--gain-soft);border-color:var(--gain);color:#0A5A4A}
+.e-err{background:var(--flag-soft);border-color:var(--flag);color:#8C2D24}
+.porque{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 18px;margin-bottom:16px;font-size:15px;color:var(--muted)}
+.porque b{color:var(--ink)}
+.doc{background:var(--white);border:1px solid var(--rule);border-radius:3px;padding:clamp(22px,5vw,44px)}
+.doc h2{font-family:var(--f-serif);font-size:22px;font-weight:600;text-align:center;margin-bottom:4px}
+.doc .vv{font-family:var(--f-mono);font-size:11px;color:var(--faint);text-align:center;letter-spacing:.06em;margin-bottom:26px}
+.doc p{font-family:var(--f-serif);font-size:15.5px;line-height:1.65;margin-bottom:14px;text-align:justify;hyphens:auto}
+.doc h3{font-size:14px;font-weight:600;margin:20px 0 6px}
+.huella{font-family:var(--f-mono);font-size:10.5px;color:var(--faint);word-break:break-all;border-top:1px solid var(--rule-soft);margin-top:24px;padding-top:12px}
+.firmas{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.firmas{grid-template-columns:1fr}}
+.bloque{border:1px solid var(--rule);border-radius:3px;padding:16px;background:var(--panel)}
+.bloque .quien{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.bloque .linea{font-family:var(--f-firma);font-size:30px;line-height:1.1;min-height:40px;color:var(--cobalt-ink);border-bottom:1.5px solid var(--ink);padding:2px 4px 4px;margin-bottom:8px}
+.bloque.pendiente .linea{font-family:var(--f-body);font-size:13px;color:var(--faint);display:flex;align-items:flex-end}
+.bloque .datos{font-size:13px;color:var(--muted);line-height:1.5}
+.bloque .datos b{color:var(--ink);font-weight:600}
+.tarjeta{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:clamp(20px,4vw,30px);margin-top:18px}
+.tarjeta h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.tarjeta .ay{font-size:14px;color:var(--muted);margin-bottom:18px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.campos{grid-template-columns:1fr}}
+.campos .full{grid-column:1/-1}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--cobalt);outline-offset:-1px;border-color:var(--cobalt)}
+.previa{margin:18px 0 6px;padding:12px 14px;border:1px dashed var(--rule);border-radius:3px;background:var(--panel)}
+.previa .et{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tinta{font-family:var(--f-firma);font-size:32px;color:var(--cobalt-ink);line-height:1.2;min-height:38px}
+.tinta.vacia{font-family:var(--f-body);font-size:13px;color:var(--faint);padding-top:10px}
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:400;color:var(--ink);margin:16px 0;line-height:1.5;cursor:pointer}
+.acepto input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--cobalt)}
+.trampa{position:absolute;left:-9999px}
+.firmar{width:100%;padding:14px;font-size:15.5px;font-weight:600;border:0;border-radius:3px;background:var(--cobalt);color:#fff}
+.firmar:disabled{background:#AEB8CC;cursor:not-allowed}
+.pieAy{font-size:12.5px;color:var(--faint);margin-top:10px;text-align:center}
+
+/* ── OFERTA (Gurumba LIVE) ── */
+#oferta{background:var(--g-noche);color:var(--g-texto)}
+#oferta section{padding:clamp(56px,9vw,100px) 0;border-top:1px solid var(--g-linea)}
+#oferta .eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g-cian);margin-bottom:14px}
+#oferta h2{font-size:clamp(28px,4.6vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;text-wrap:balance;max-width:22ch}
+#oferta h2 em{font-style:normal;color:var(--g-cian)}
+#oferta h2 em.plata{color:var(--g-verde)}
+#oferta .lead{font-family:var(--f-serif);font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--g-suave);max-width:62ch;margin-top:18px}
+.hero{position:relative;overflow:hidden;padding:clamp(70px,12vw,140px) 0 clamp(60px,9vw,110px)!important;border-top:0!important;
+  background:radial-gradient(80% 70% at 85% 10%,rgba(42,163,185,.20),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(141,160,32,.14),transparent 60%),var(--g-noche)}
+.hero .luces{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero .luces i{position:absolute;top:-20%;width:2px;height:140%;background:linear-gradient(180deg,transparent,rgba(119,206,200,.35),transparent);transform-origin:top center;animation:barrido 9s ease-in-out infinite}
+@keyframes barrido{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+.marcas-hero{display:flex;align-items:center;gap:10px;margin-bottom:34px;color:var(--g-texto);font-size:15px}
+.marcas-hero span:not(.pill-logo){color:var(--g-tenue);font-family:var(--f-mono);font-size:12px}
+.hero .chip{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g-suave);border:1px solid var(--g-linea);padding:7px 12px;border-radius:999px;background:rgba(11,31,39,.7)}
+.hero .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--g-verde);box-shadow:0 0 0 4px rgba(141,160,32,.2);animation:pulso 1.8s infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 8px rgba(141,160,32,0)}}
+.hero h1{font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin-top:24px}
+.hero h1 .live{color:var(--g-dark);background:var(--g-verde);padding:0 .14em;border-radius:.12em;display:inline-block;transform:skewX(-6deg)}
+.hero .bajada{font-family:var(--f-serif);font-size:clamp(20px,2.6vw,28px);color:var(--g-texto);margin-top:22px;max-width:30ch;line-height:1.3}
+.hero .para{margin-top:30px;font-size:15px;color:var(--g-suave)}
+.hero .para b{color:var(--g-texto)}
+.bajar{display:inline-flex;margin-top:40px;font-size:14px;color:var(--g-cian);text-decoration:none;gap:8px;align-items:center}
+
+.tesis p{font-family:var(--f-serif);font-size:clamp(18px,2.1vw,22px);line-height:1.6;color:var(--g-suave);max-width:60ch;margin-top:18px}
+.tesis p:first-of-type{color:var(--g-texto)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+@media(max-width:760px){.cifras{grid-template-columns:1fr}}
+.cifra{background:var(--g-petroleo);border:1px solid var(--g-linea);border-radius:18px;padding:24px}
+.cifra .n{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--g-cian2);line-height:1}
+.cifra .t{margin-top:10px;font-size:15px;color:var(--g-suave)}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+@media(max-width:760px){.dos{grid-template-columns:1fr}}
+.rol{background:var(--g-petroleo);border:1px solid var(--g-linea);border-radius:20px;padding:26px 26px 28px}
+.rol .quien{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:16px}
+.rol .quien .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--g-dark)}
+.rol ul{list-style:none;display:grid;gap:10px}
+.rol li{display:flex;gap:10px;font-size:15.5px;color:var(--g-suave)}
+.rol li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:10px;background:var(--g-cian)}
+.rol.steve li:before{background:var(--g-verde)}
+
+.ruta{display:grid;grid-template-columns:1fr 60px 1fr;align-items:stretch;margin-top:40px}
+@media(max-width:760px){.ruta{grid-template-columns:1fr}.ruta .flecha{transform:rotate(90deg);height:50px}}
+.etapa{background:var(--g-petroleo);border:1px solid var(--g-linea);border-radius:20px;padding:24px 24px 26px}
+.etapa .num{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g-cian)}
+.etapa h3{font-size:22px;letter-spacing:-.015em;margin:6px 0 8px}
+.etapa p{color:var(--g-suave);font-size:15.5px}
+.etapa.dos-e{background:linear-gradient(160deg,#123a33,#0B1F27 70%);border-color:#2b4a2a}
+.etapa.dos-e .num{color:var(--g-verde)}
+.flecha{display:grid;place-items:center;color:var(--g-tenue);font-size:28px}
+
+.puntos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+@media(max-width:760px){.puntos{grid-template-columns:1fr}}
+.punto{border:1px solid var(--g-linea);border-radius:16px;padding:20px 22px;background:rgba(14,40,50,.55)}
+.punto h4{font-size:16px;font-weight:700;margin-bottom:6px}
+.punto p{font-size:15px;color:var(--g-suave);line-height:1.55}
+
+/* cascada */
+.cascada{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.cascada div{flex:1 1 150px;border-radius:14px;padding:14px 16px;background:var(--g-panel);border:1px solid var(--g-linea);font-size:14px;color:var(--g-suave);position:relative}
+.cascada b{display:block;font-size:12px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g-cian2);margin-bottom:4px}
+.cascada div:last-child{background:#1f2f12;border-color:#3d5517}
+.cascada div:last-child b{color:var(--g-verde)}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:40px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.mandos,.resultado{background:var(--g-petroleo);border:1px solid var(--g-linea);border-radius:22px;padding:26px}
+.mando{margin-bottom:22px}
+.mando:last-child{margin-bottom:0}
+.mando .fila{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.mando .et{font-size:14.5px;color:var(--g-suave)}
+.mando .val{font-family:var(--f-mono);font-size:17px;color:var(--g-texto);font-weight:500}
+.mando .ay{font-size:12.5px;color:var(--g-tenue);margin-top:6px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--g-cian) var(--p,50%),#1d4350 var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--g-cian);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--g-cian);cursor:pointer}
+.resultado .grande{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:-.035em;color:var(--g-verde);line-height:1}
+.resultado .grande.neg{color:#e07a6b}
+.resultado .etq{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g-tenue);margin-bottom:6px}
+.mitades{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.mitad{border:1px solid var(--g-linea);border-radius:14px;padding:12px 14px}
+.mitad .q{font-size:12.5px;color:var(--g-tenue)}
+.mitad .m{font-family:var(--f-mono);font-size:20px;color:var(--g-texto)}
+.mitad.tu{border-color:#3d5517;background:#16230d}
+.mitad.tu .m{color:var(--g-verde)}
+.tabla{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.tabla td{padding:7px 0;border-bottom:1px solid var(--g-linea);color:var(--g-suave)}
+.tabla td:last-child{text-align:right;font-family:var(--f-mono);color:var(--g-texto);white-space:nowrap;padding-left:10px}
+.tabla tr.tot td{color:var(--g-texto);font-weight:600;border-bottom:0;padding-top:10px}
+.equilibrio{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(42,163,185,.1);border:1px solid #1f5361;font-size:14px;color:var(--g-cian2)}
+.aviso-calc{font-size:13px;color:var(--g-tenue);margin-top:14px}
+.reset{background:none;border:1px solid var(--g-linea);color:var(--g-suave);border-radius:999px;padding:6px 12px;font-size:12.5px;margin-top:14px}
+
+/* metas */
+.metas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:860px){.metas{grid-template-columns:1fr 1fr}}
+.meta{border:1px solid var(--g-linea);border-radius:16px;padding:18px;background:var(--g-petroleo);font-size:15px;color:var(--g-suave);display:flex;flex-direction:column;gap:12px}
+.meta .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--g-cian);display:grid;place-items:center;color:var(--g-cian);font-size:14px;font-weight:800}
+
+/* LLC */
+.llc{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;margin-top:40px}
+@media(max-width:860px){.llc{grid-template-columns:1fr}}
+.dona{position:relative;width:260px;height:260px;margin:0 auto}
+.dona svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dona .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dona .c b{display:block;font-size:30px;letter-spacing:-.02em}
+.dona .c span{font-size:12px;color:var(--g-tenue);font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.leyenda{display:flex;gap:18px;justify-content:center;margin-top:14px;font-size:14px;color:var(--g-suave)}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.vest h3{font-size:20px;margin-bottom:14px}
+.barra{display:flex;height:46px;border-radius:12px;overflow:hidden;border:1px solid var(--g-linea);background:var(--g-panel)}
+.barra div{display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--g-dark);border-right:2px solid var(--g-noche);transition:filter .2s,opacity .6s;opacity:.25}
+.barra div.on{opacity:1}
+.barra div:last-child{border-right:0}
+.tramos{list-style:none;margin-top:16px;display:grid;gap:10px}
+.tramos li{display:grid;grid-template-columns:54px 1fr;gap:10px;font-size:15px;color:var(--g-suave);align-items:baseline}
+.tramos li b{font-family:var(--f-mono);color:var(--g-verde);font-size:15px}
+.vest .nota{font-size:13.5px;color:var(--g-tenue);margin-top:12px}
+
+/* reglas + cierre */
+.reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+@media(max-width:900px){.reglas{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.reglas{grid-template-columns:1fr}}
+.regla{border-top:3px solid var(--g-cian);background:var(--g-petroleo);border-radius:0 0 16px 16px;padding:18px}
+.regla h4{font-size:15.5px;margin-bottom:6px}
+.regla p{font-size:14.5px;color:var(--g-suave)}
+.naturaleza{margin-top:28px;font-size:14.5px;color:var(--g-tenue);max-width:72ch;border-left:2px solid var(--g-linea);padding-left:14px}
+.camino{list-style:none;counter-reset:p;display:grid;gap:12px;margin-top:30px;max-width:620px}
+.camino li{counter-increment:p;display:flex;gap:14px;align-items:center;font-size:17px;color:var(--g-texto)}
+.camino li:before{content:counter(p);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--g-panel2);border:1px solid var(--g-linea);font-family:var(--f-mono);color:var(--g-cian2)}
+
+/* respuesta */
+.respuesta{background:linear-gradient(170deg,#0E2832,#06161D)!important}
+.botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.b-si{background:var(--g-verde);color:var(--g-dark);border:0;border-radius:999px;padding:16px 28px;font-size:17px;font-weight:700}
+.b-com{background:transparent;color:var(--g-texto);border:1px solid #2b5562;border-radius:999px;padding:16px 26px;font-size:16px;font-weight:600}
+.b-si:hover{filter:brightness(1.07)}
+.b-com:hover{border-color:var(--g-cian)}
+.form-r{margin-top:24px;max-width:640px;background:var(--g-petroleo);border:1px solid var(--g-linea);border-radius:20px;padding:24px}
+.form-r label{color:var(--g-suave)}
+.form-r input[type=text],.form-r textarea{background:var(--g-noche);border-color:var(--g-linea);color:var(--g-texto)}
+.form-r textarea{min-height:110px;resize:vertical}
+.form-r .acepto{color:var(--g-suave)}
+.form-r .acepto input{accent-color:var(--g-verde)}
+.form-r .tinta{color:var(--g-cian2)}
+.form-r .previa{background:var(--g-noche);border-color:var(--g-linea)}
+.form-r .enviar{margin-top:6px;background:var(--g-verde);color:var(--g-dark);border:0;border-radius:999px;padding:13px 24px;font-size:15.5px;font-weight:700}
+.form-r .enviar:disabled{opacity:.4;cursor:not-allowed}
+.msg{margin-top:18px;padding:14px 16px;border-radius:14px;font-size:15px}
+.msg.ok{background:#16230d;border:1px solid #3d5517;color:#cfe39a}
+.msg.err{background:#3a1713;border:1px solid #7a2f25;color:#f2b8ae}
+.aceptado{margin-top:26px;display:flex;gap:16px;align-items:center;max-width:680px;background:#16230d;border:1px solid #3d5517;border-radius:20px;padding:20px 22px}
+.aceptado .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--g-verde);color:var(--g-dark);display:grid;place-items:center;font-size:22px;font-weight:800}
+.aceptado p{color:#dbe9b6;font-size:15.5px}
+
+footer.pie{background:var(--g-noche);border-top:1px solid var(--g-linea);color:var(--g-tenue);padding:34px 0 50px;font-size:13.5px}
+footer.pie .fila{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.pie a{color:var(--g-cian2)}
+footer.pie button{background:none;border:1px solid var(--g-linea);color:var(--g-suave);border-radius:999px;padding:7px 14px;font-size:13px;margin-right:8px}
+#ndaFirmado{margin-top:24px}
+#ndaFirmado .doc{color:var(--ink)}
+
+.revelar{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.revelar.visto{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.revelar{opacity:1;transform:none;transition:none}.hero .luces i,.hero .chip .dot{animation:none}}
+
+.sellado{text-align:center;background:#fff;border:1px solid var(--rule);border-radius:3px;padding:50px 24px}
+.sellado .ic{font-size:34px}
+.sellado h2{font-family:var(--f-serif);margin:8px 0}
+.sellado p{color:var(--muted)}
+
+@media print{
+  header.top,.pasos-top,footer.pie button,.botones,.form-r,.bajar,.hero .luces{display:none!important}
+  #oferta,#oferta section{background:#fff!important;color:#000!important}
+  .revelar{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="cabecera">
+  <div class="wrap">
+    <div class="marcas">
+      <a class="marca-g" href="https://www.gadamax.com"><img src="/assets/images/brand-logo-gadamax.png" alt=""><b>Gadamax</b></a>
+      <span class="x">×</span>
+      <span class="pill-logo"><img src="/assets/images/portfolio-gurumba-logo.png" alt="Gurumba"></span>
+      <span class="para">Confidencial · para Steve Baltodano</span>
+    </div>
+    <h1 id="titTop">Steve, antes de mostrarte la oferta, un acuerdo de confidencialidad</h1>
+    <p class="sub" id="subTop">La oferta trae números, el modelo y quiénes son nuestros gurus. Por eso primero firmamos este acuerdo mutuo. Toma dos minutos y protege a los dos.</p>
+    <div class="pasos-top"><span class="on" id="p1">1 · Confidencialidad</span><span id="p2">2 · La oferta</span><span id="p3">3 · Tu respuesta</span></div>
+  </div>
+</header>
+
+<main class="nda" id="zonaNda">
+  <div class="wrap">
+    <div id="avisos"></div>
+    <div id="cuerpo"><div class="porque">Cargando el acuerdo…</div></div>
+  </div>
+</main>
+
+<div id="oferta" class="oculto"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const fFecha = (iso) => new Date(iso).toLocaleString("es-CR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+const usd = (n) => (n < 0 ? "−" : "") + "USD " + Math.round(Math.abs(n)).toLocaleString("es-CR").replace(/ | /g, ".");
+const API = "/api/live/steve";
+let NDA = null, FIRMA = null, OF = null, RESP = null;
+
+/* ═══════════════════════ NDA ═══════════════════════ */
+function bloqueFirmado(quien, nombre, linea2, linea3, fecha) {
+  return `<div class="bloque"><div class="quien">${quien}</div><div class="linea">${esc(nombre)}</div>
+    <div class="datos"><b>${esc(nombre)}</b>${linea2 ? " · " + esc(linea2) : ""}<br>${esc(linea3 || "")}<br>
+    <span class="mono">firmado electrónicamente · ${esc(fFecha(fecha))}</span></div></div>`;
+}
+
+function htmlNda(firma) {
+  const g = NDA.gadamax;
+  const clausulas = NDA.clausulas.map((c) => `<h3>${esc(c.t)}</h3><p>${esc(c.c)}</p>`).join("");
+  const firmas = firma
+    ? bloqueFirmado("La Contraparte", firma.contraparte.nombre, firma.contraparte.pais, firma.contraparte.correo, firma.firmado_el) +
+      bloqueFirmado("Gadamax", g.firmante, g.cargo, g.razon, firma.gadamax.firmado_el)
+    : `<div class="bloque pendiente"><div class="quien">La Contraparte</div><div class="linea">pendiente de firma</div>
+        <div class="datos"><span class="mono">se completa abajo</span></div></div>
+       <div class="bloque"><div class="quien">Gadamax</div><div class="linea">${esc(g.firmante)}</div>
+        <div class="datos"><b>${esc(g.firmante)}</b> · ${esc(g.cargo)}<br>${esc(g.razon)}<br>
+        <span class="mono">suscribe electrónicamente al momento de tu firma</span></div></div>`;
+  return `<div class="doc">
+      <h2>${esc(NDA.titulo)}</h2>
+      <div class="vv">versión ${esc(NDA.version)} · ${esc(NDA.fecha_version)}</div>
+      <p>${esc(NDA.preambulo)}</p>${clausulas}
+      <div class="firmas">${firmas}</div>
+      <div class="huella">Huella SHA-256 del documento: ${esc(NDA.hash)}${firma ? " · Registro " + esc(firma.id) : ""}</div>
+    </div>`;
+}
+
+function pintarNda() {
+  const cp = NDA.contraparte;
+  $("#cuerpo").innerHTML = `
+    <div class="porque"><b>Por qué primero esto:</b> lo que sigue incluye cifras, costos, el modelo de reparto y el roster de gurus de Gurumba. El acuerdo es mutuo: lo que tú nos compartas también queda protegido.</div>
+    ${htmlNda(null)}
+    <div class="tarjeta" id="zonaFirma">
+      <h3>Tu firma</h3>
+      <p class="ay">Confirma tus datos. Escribir tu nombre y marcar la casilla es tu firma electrónica. Apenas firmes, se abre la oferta en esta misma página.</p>
+      <form id="fFirma" autocomplete="on">
+        <div class="campos">
+          <div><label for="c-nombre">Nombre completo</label><input type="text" id="c-nombre" value="${esc(cp.nombre)}" required></div>
+          <div><label for="c-correo">Correo</label><input type="email" id="c-correo" required></div>
+          <div><label for="c-id">Cédula o pasaporte (opcional)</label><input type="text" id="c-id"></div>
+          <div><label for="c-pais">País</label><input type="text" id="c-pais" value="${esc(cp.pais)}"></div>
+        </div>
+        <div class="previa"><span class="et">Así queda tu firma</span><div class="tinta" id="tinta"></div></div>
+        <label class="acepto"><input type="checkbox" id="c-acepta">
+          <span>Leí este acuerdo, lo acepto, y consiento firmarlo por medios electrónicos conforme a la cláusula 10 (E-SIGN Act / UETA). Entiendo que escribir mi nombre constituye mi firma electrónica vinculante.</span></label>
+        <div class="trampa"><label>No llenar<input type="text" id="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="firmar" id="btnFirmar" disabled>Firmar y ver la oferta</button>
+        <p class="pieAy">Gadamax contrafirma en el mismo momento. Ambos quedan con el registro.</p>
+      </form>
+    </div>`;
+  const nombre = $("#c-nombre"), tinta = $("#tinta"), acepta = $("#c-acepta"), btn = $("#btnFirmar");
+  const refrescar = () => {
+    const n = nombre.value.trim();
+    tinta.textContent = n || "escribe tu nombre arriba";
+    tinta.className = "tinta" + (n ? "" : " vacia");
+    btn.disabled = !(n && acepta.checked && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#c-correo").value.trim()));
+  };
+  refrescar();
+  ["input", "change"].forEach((ev) => $("#fFirma").addEventListener(ev, refrescar));
+  $("#fFirma").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true; btn.textContent = "Firmando…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ accion: "firmar_nda", nombre: nombre.value.trim(), correo: $("#c-correo").value.trim(),
+          identificacion: $("#c-id").value.trim(), pais: $("#c-pais").value.trim(), acepta: acepta.checked,
+          hash: NDA.hash, sitio_web: $("#sitio_web").value }) });
+      const d = await r.json();
+      if (r.status === 409 && d.firmado) { location.reload(); return; }
+      if (!r.ok) throw new Error(d.error || `Error ${r.status}`);
+      FIRMA = d.firma; OF = d.oferta; RESP = d.respuesta;
+      abrirOferta(true);
+    } catch (err) {
+      $("#avisos").innerHTML = `<div class="estado-caja e-err">No se pudo registrar la firma: ${esc(err.message)}. Intenta de nuevo en un momento.</div>`;
+      btn.disabled = false; btn.textContent = "Firmar y ver la oferta";
+    }
+  });
+}
+
+/* ═══════════════════════ OFERTA ═══════════════════════ */
+function abrirOferta(recienFirmado) {
+  $("#zonaNda").classList.add("oculto");
+  $("#cabecera").classList.add("oculto");
+  const o = OF.contenido;
+  const e = OF.escenario;
+  const lista = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const puntos = (arr) => `<div class="puntos">${arr.map((p) => `<div class="punto revelar"><h4>${esc(p.t)}</h4><p>${esc(p.c)}</p></div>`).join("")}</div>`;
+  const v = o.etapa2.vesting;
+  const colores = ["#2aa3b9", "#77cec8", "#64a671", "#8da020"];
+
+  $("#oferta").innerHTML = `
+  <section class="hero">
+    <div class="luces"><i style="left:22%"></i><i style="left:58%;animation-delay:-3s"></i><i style="left:84%;animation-delay:-6s"></i></div>
+    <div class="ancho" style="position:relative">
+      <div class="marcas-hero"><img src="/assets/images/brand-logo-gadamax.png" alt="" width="22" height="22"><b>Gadamax</b><span>×</span><span class="pill-logo"><img src="/assets/images/portfolio-gurumba-logo.png" alt="Gurumba"></span></div>
+      <span class="chip"><span class="dot"></span>Oferta confidencial · válida hasta el ${esc(OF.vigencia)}</span>
+      <h1>Gurumba <span class="live">LIVE</span></h1>
+      <p class="bajada">${esc(o.bajada)}</p>
+      <p class="para">Una propuesta de <b>Marco Garzón</b> · Gadamax LLC, para <b>${esc(FIRMA.contraparte.nombre)}</b></p>
+      ${recienFirmado ? `<p class="para" style="color:var(--g-verde)">✓ Acuerdo de confidencialidad firmado (${esc(FIRMA.id)}). Gracias, Steve.</p>` : ""}
+      <a class="bajar" href="#s-tesis">Empecemos ↓</a>
+    </div>
+  </section>
+
+  <section id="s-tesis" class="tesis">
+    <div class="ancho">
+      <div class="eyebrow revelar">La idea</div>
+      <h2 class="revelar">Los que <em>ya lo hicieron</em>, en vivo y en un mismo salón.</h2>
+      ${o.tesis.map((p) => `<p class="revelar">${esc(p)}</p>`).join("")}
+      <div class="cifras">${o.activos.map((a) => `<div class="cifra revelar"><div class="n">${esc(a.n)}</div><div class="t">${esc(a.t)}</div></div>`).join("")}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">Quién pone qué</div>
+      <h2 class="revelar">Nosotros ponemos los gurus. <em>Tú, el escenario.</em></h2>
+      <div class="dos">
+        <div class="rol revelar"><div class="quien"><span class="av" style="background:var(--g-cian)">G</span>Gurumba</div>${lista(o.roles.gurumba)}</div>
+        <div class="rol steve revelar"><div class="quien"><span class="av" style="background:var(--g-verde)">SB</span>Steve</div>${lista(o.roles.steve)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">La ruta</div>
+      <h2 class="revelar">Dos etapas: <em>primero probamos</em>, después construimos.</h2>
+      <div class="ruta">
+        <div class="etapa revelar"><div class="num">Etapa 1</div><h3>Piloto en Costa Rica</h3><p>${esc(o.etapa1.figura)}</p></div>
+        <div class="flecha">→</div>
+        <div class="etapa dos-e revelar"><div class="num">Etapa 2</div><h3>Gurumba LIVE LLC</h3><p>${esc(o.etapa2.figura)}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">${esc(o.etapa1.nombre)}</div>
+      <h2 class="revelar">Mitad y mitad: <em class="plata">en lo que se pone y en lo que se gana.</em></h2>
+      <div class="cascada revelar">
+        <div><b>1 · Entra</b>Entradas + sponsors</div>
+        <div><b>2 · Se paga</b>Costos directos del evento</div>
+        <div><b>3 · Se devuelve</b>Lo que cada uno adelantó</div>
+        <div><b>4 · Se reparte</b>Utilidad 50 / 50</div>
+      </div>
+      ${puntos(o.etapa1.puntos)}
+    </div>
+  </section>
+
+  <section id="s-numeros">
+    <div class="ancho">
+      <div class="eyebrow revelar">Los números del piloto</div>
+      <h2 class="revelar">Juega con el escenario. <em class="plata">Esta es tu mitad.</em></h2>
+      <p class="lead revelar">Arranca con un escenario conservador: todos compran en pareja, con la segunda entrada a mitad de precio. Mueve los supuestos con lo que conoces del mercado tico.</p>
+      <div class="calc revelar">
+        <div class="mandos">
+          <div class="mando"><div class="fila"><span class="et">Asistentes pagos</span><span class="val" id="v-asis"></span></div>
+            <input type="range" id="r-asis" min="80" max="700" step="10"></div>
+          <div class="mando"><div class="fila"><span class="et">Entrada general</span><span class="val" id="v-tick"></span></div>
+            <input type="range" id="r-tick" min="150" max="900" step="25"></div>
+          <div class="mando"><div class="fila"><span class="et">Compran en pareja</span><span class="val" id="v-par"></span></div>
+            <input type="range" id="r-par" min="0" max="100" step="5">
+            <div class="ay">La segunda entrada a mitad de precio. Con todos en pareja, cada asistente paga en promedio el 75 % de la entrada.</div></div>
+          <div class="mando"><div class="fila"><span class="et">Sponsors</span><span class="val" id="v-spo"></span></div>
+            <input type="range" id="r-spo" min="0" max="120000" step="2500"></div>
+          <button class="reset" id="b-reset" type="button">Volver al escenario base</button>
+        </div>
+        <div class="resultado">
+          <div class="etq">Utilidad del evento</div>
+          <div class="grande" id="o-util"></div>
+          <div class="mitades">
+            <div class="mitad tu"><div class="q">Tu 50 %</div><div class="m" id="o-tu"></div></div>
+            <div class="mitad"><div class="q">Gadamax 50 %</div><div class="m" id="o-gx"></div></div>
+          </div>
+          <table class="tabla" id="o-tabla"></table>
+          <div class="equilibrio" id="o-eq"></div>
+          <p class="aviso-calc">Es un escenario para validar juntos, no una promesa. Los costos son estimaciones nuestras y se reemplazan por cotizaciones reales del venue y de los proveedores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">${esc(o.metas.titulo)}</div>
+      <h2 class="revelar">Si el piloto cumple esto, <em>nace la empresa.</em></h2>
+      <div class="metas">${o.metas.items.map((m) => `<div class="meta revelar"><span class="ck">✓</span>${esc(m)}</div>`).join("")}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">${esc(o.etapa2.nombre)}</div>
+      <h2 class="revelar">Una empresa nueva, <em>y tú como cofundador.</em></h2>
+      <p class="lead revelar">${esc(o.etapa2.figura)}</p>
+      <div class="llc">
+        <div class="revelar">
+          <div class="dona">
+            <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="none" stroke="#165a6e" stroke-width="6"></circle>
+              <circle id="arco" cx="21" cy="21" r="15.915" fill="none" stroke="#8da020" stroke-width="6" stroke-dasharray="0 100" stroke-dashoffset="-51" style="transition:stroke-dasharray 1.4s ease"></circle></svg>
+            <div class="c"><div><b>${o.etapa2.socios[0].pct} / ${o.etapa2.socios[1].pct}</b><span>participación</span></div></div>
+          </div>
+          <div class="leyenda"><span><i style="background:#165a6e"></i>${esc(o.etapa2.socios[0].quien)} ${o.etapa2.socios[0].pct} %</span><span><i style="background:#8da020"></i>${esc(o.etapa2.socios[1].quien.split(" ")[0])} ${o.etapa2.socios[1].pct} %</span></div>
+        </div>
+        <div class="vest revelar">
+          <h3>${esc(v.titulo)}</h3>
+          <div class="barra" id="barra">${v.tramos.map((t, i) => `<div style="flex:${t.pct};background:${colores[i]}">${t.pct} %</div>`).join("")}</div>
+          <ul class="tramos">${v.tramos.map((t) => `<li><b>${t.pct} %</b><span>${esc(t.t)}</span></li>`).join("")}</ul>
+          <p class="nota">${esc(v.nota)}</p>
+        </div>
+      </div>
+      ${puntos(o.etapa2.puntos)}
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <div class="eyebrow revelar">Reglas de juego</div>
+      <h2 class="revelar">Lo que <em>cuida a los dos.</em></h2>
+      <div class="reglas">${o.reglas.map((r) => `<div class="regla revelar"><h4>${esc(r.t)}</h4><p>${esc(r.c)}</p></div>`).join("")}</div>
+      <p class="naturaleza revelar">${esc(o.naturaleza)}</p>
+    </div>
+  </section>
+
+  <section class="respuesta" id="s-respuesta">
+    <div class="ancho">
+      <div class="eyebrow revelar">Lo que sigue</div>
+      <h2 class="revelar">Hagámoslo. <em class="plata">Costa Rica primero.</em></h2>
+      <ol class="camino">${o.pasos.map((p) => `<li class="revelar">${esc(p)}</li>`).join("")}</ol>
+      <div id="zonaResp"></div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="ancho">
+      <div class="fila">
+        <div>Gadamax LLC · 2735 Hassert Blvd, Ste 135 #874, Naperville, IL 60564, EE. UU.<br>
+          Gurumba es una marca de Gadamax LLC · <a href="mailto:mvg@gadamax.com">mvg@gadamax.com</a><br>
+          <span class="mono">Oferta v${esc(OF.version)} · ${esc(OF.fecha)} · huella ${esc(OF.hash.slice(0, 16))}…</span></div>
+        <div><button type="button" id="b-nda">Ver el acuerdo firmado</button><button type="button" onclick="window.print()">Guardar en PDF</button></div>
+      </div>
+      <div id="ndaFirmado" class="oculto"></div>
+    </div>
+  </footer>`;
+
+  $("#oferta").classList.remove("oculto");
+  window.scrollTo({ top: 0 });
+  $("#b-nda").onclick = () => {
+    const z = $("#ndaFirmado");
+    if (!z.innerHTML) z.innerHTML = htmlNda(FIRMA);
+    z.classList.toggle("oculto");
+    $("#b-nda").textContent = z.classList.contains("oculto") ? "Ver el acuerdo firmado" : "Ocultar el acuerdo";
+  };
+  calculadora(e);
+  pintarRespuesta();
+  animar();
+}
+
+/* ── calculadora ── */
+function calculadora(base) {
+  const R = { asis: $("#r-asis"), tick: $("#r-tick"), par: $("#r-par"), spo: $("#r-spo") };
+  const poner = () => { R.asis.value = base.asistentes; R.tick.value = base.ticket; R.par.value = Math.round(base.enPareja * 100); R.spo.value = base.sponsors; };
+  const calcular = () => {
+    const a = +R.asis.value, t = +R.tick.value, p = +R.par.value / 100, s = +R.spo.value;
+    const prom = t * (1 - 0.25 * p);
+    const entradas = a * prom;
+    let filas = [], costos = 0, fijos = 0, varPorPersona = 0, pctEnt = 0;
+    for (const c of base.costos) {
+      let m = 0;
+      if (c.fijo) { m = c.fijo; fijos += c.fijo; }
+      if (c.porPersona) { m = c.porPersona * a; varPorPersona += c.porPersona; }
+      if (c.pctEntradas) { m = c.pctEntradas * entradas; pctEnt += c.pctEntradas; }
+      costos += m; filas.push([c.t, m]);
+    }
+    const util = entradas + s - costos;
+    const netoPorPersona = prom * (1 - pctEnt) - varPorPersona;
+    const eq = netoPorPersona > 0 ? Math.max(0, Math.ceil((fijos - s) / netoPorPersona)) : null;
+
+    for (const [k, r] of Object.entries(R)) r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%");
+    $("#v-asis").textContent = a.toLocaleString("es-CR");
+    $("#v-tick").textContent = usd(t);
+    $("#v-par").textContent = Math.round(p * 100) + " %";
+    $("#v-spo").textContent = usd(s);
+    $("#o-util").textContent = usd(util);
+    $("#o-util").classList.toggle("neg", util < 0);
+    $("#o-tu").textContent = usd(util / 2);
+    $("#o-gx").textContent = usd(util / 2);
+    $("#o-tabla").innerHTML =
+      `<tr><td>Entradas (promedio ${usd(prom)} por asistente)</td><td>${usd(entradas)}</td></tr>
+       <tr><td>Sponsors</td><td>${usd(s)}</td></tr>
+       <tr class="tot"><td>Ingresos</td><td>${usd(entradas + s)}</td></tr>` +
+      filas.map(([n, m]) => `<tr><td>${esc(n)}</td><td>−${usd(m).replace("USD ", "USD ")}</td></tr>`).join("") +
+      `<tr class="tot"><td>Costos</td><td>${usd(costos)}</td></tr>`;
+    $("#o-eq").innerHTML = eq === null ? "Con estos supuestos, cada entrada no cubre su costo variable."
+      : eq === 0 ? "Con estos sponsors, el evento cubre sus costos fijos antes de vender la primera entrada."
+      : `Punto de equilibrio: <b>${eq} asistentes</b>. Desde ahí, cada entrada adicional es utilidad para repartir.`;
+  };
+  poner(); calcular();
+  Object.values(R).forEach((r) => r.addEventListener("input", calcular));
+  $("#b-reset").onclick = () => { poner(); calcular(); };
+}
+
+/* ── respuesta ── */
+function pintarRespuesta() {
+  const z = $("#zonaResp");
+  if (RESP) {
+    z.innerHTML = `<div class="aceptado"><div class="ic">✓</div><p><b>Aceptaste esta base el ${esc(fFecha(RESP.aceptado_el))}.</b> Te escribo para coordinar la llamada de 30 minutos. Registro ${esc(RESP.id)}.</p></div>`;
+    $("#p3")?.classList.add("ok");
+    return;
+  }
+  z.innerHTML = `
+    <div class="botones revelar visto">
+      <button class="b-si" type="button" id="b-si">Acepto esta base</button>
+      <button class="b-com" type="button" id="b-com">Tengo comentarios</button>
+    </div>
+    <div id="formResp"></div>`;
+  $("#b-si").onclick = () => formAcepto();
+  $("#b-com").onclick = () => formComentarios();
+}
+
+function formAcepto() {
+  $("#formResp").innerHTML = `
+    <form class="form-r" id="fSi">
+      <label for="s-nombre">Tu nombre</label>
+      <input type="text" id="s-nombre" value="${esc(FIRMA.contraparte.nombre)}">
+      <div class="previa"><span class="et">Así queda tu firma</span><div class="tinta" id="s-tinta"></div></div>
+      <label for="s-com" style="margin-top:12px">Algo que quieras agregar (opcional)</label>
+      <textarea id="s-com" placeholder="Por ejemplo, una fecha o un ajuste que quieras conversar en la llamada"></textarea>
+      <label class="acepto"><input type="checkbox" id="s-acepta">
+        <span>Acepto esta oferta como base para redactar los contratos del piloto. Entiendo que no es vinculante, salvo la confidencialidad ya firmada y la exclusividad de negociación de 60 días.</span></label>
+      <button class="enviar" type="submit" id="s-btn" disabled>Enviar mi aceptación</button>
+      <div id="s-msg"></div>
+    </form>`;
+  const n = $("#s-nombre"), t = $("#s-tinta"), a = $("#s-acepta"), b = $("#s-btn");
+  const ref = () => { t.textContent = n.value.trim() || "escribe tu nombre"; b.disabled = !(n.value.trim() && a.checked); };
+  ref(); $("#fSi").addEventListener("input", ref); $("#fSi").addEventListener("change", ref);
+  $("#fSi").addEventListener("submit", async (e) => {
+    e.preventDefault(); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ accion: "responder", decision: "acepto", nombre: n.value.trim(), comentario: $("#s-com").value.trim(), acepta: a.checked, hash: OF.hash }) });
+      const d = await r.json();
+      if (r.status === 409 && d.respuesta) { RESP = d.respuesta; pintarRespuesta(); return; }
+      if (!r.ok) throw new Error(d.error || `Error ${r.status}`);
+      RESP = d.respuesta; pintarRespuesta();
+      $("#s-respuesta").scrollIntoView({ behavior: "smooth" });
+    } catch (err) {
+      $("#s-msg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+      b.disabled = false; b.textContent = "Enviar mi aceptación";
+    }
+  });
+}
+
+function formComentarios() {
+  $("#formResp").innerHTML = `
+    <form class="form-r" id="fCom">
+      <label for="k-com">Tus comentarios</label>
+      <textarea id="k-com" placeholder="Qué cambiarías, qué te falta o qué quieres conversar"></textarea>
+      <button class="enviar" type="submit" id="k-btn">Enviar comentarios</button>
+      <div id="k-msg"></div>
+    </form>`;
+  $("#fCom").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const b = $("#k-btn"), txt = $("#k-com").value.trim();
+    if (!txt) return;
+    b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ accion: "responder", decision: "comentarios", comentario: txt }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `Error ${r.status}`);
+      $("#fCom").innerHTML = `<div class="msg ok">Recibido, Steve. Te respondo en estos días y lo conversamos en la llamada.</div>`;
+    } catch (err) {
+      $("#k-msg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+      b.disabled = false; b.textContent = "Enviar comentarios";
+    }
+  });
+}
+
+/* ── animaciones al bajar ── */
+function animar() {
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+    for (const en of ents) if (en.isIntersecting) {
+      en.target.classList.add("visto");
+      if (en.target.querySelector?.("#arco")) $("#arco").setAttribute("stroke-dasharray", "49 51");
+      if (en.target.querySelector?.("#barra")) $("#barra").querySelectorAll("div").forEach((d, i) => setTimeout(() => d.classList.add("on"), 250 * i));
+      io.unobserve(en.target);
+    }
+  }, { threshold: 0.15 }) : null;
+  document.querySelectorAll(".revelar").forEach((el) => io ? io.observe(el) : el.classList.add("visto"));
+}
+
+/* ═══════════════════════ arranque ═══════════════════════ */
+(async () => {
+  let d;
+  try { d = await (await fetch(API, { cache: "no-store" })).json(); }
+  catch { $("#cuerpo").innerHTML = '<div class="estado-caja e-err">No se pudo cargar la página. Recárgala en un momento.</div>'; return; }
+  if (d.archivado) {
+    $("#titTop").textContent = "Documento cerrado";
+    $("#subTop").textContent = "Este enlace correspondió a una propuesta confidencial que ya fue cerrada.";
+    $(".pasos-top").remove(); $(".marcas .para").remove();
+    $("#cuerpo").innerHTML = '<div class="sellado"><div class="ic">🔒</div><h2>Contenido no disponible</h2><p>Consultas: mvg@gadamax.com</p></div>';
+    return;
+  }
+  NDA = d.nda;
+  if (d.firmado) { FIRMA = d.firma; OF = d.oferta; RESP = d.respuesta; abrirOferta(false); }
+  else pintarNda();
+})();
+</script>
+</body>
+</html>
