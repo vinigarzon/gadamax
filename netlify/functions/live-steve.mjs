@@ -26,6 +26,8 @@ import {
 const K_NDA = "live/steve/nda";
 const K_RESP = "live/steve/respuesta";
 const K_COM = "live/steve/comentarios";
+const K_VIS = "live/steve/visitas";
+const ESPERA_AVISO_MS = 30 * 60 * 1000;   // un aviso por visita: si vuelve en menos de 30 min, no se repite
 const HASH_NDA = createHash("sha256").update(ndaCanonico(), "utf8").digest("hex");
 const HASH_OFERTA = createHash("sha256").update(ofertaCanonica(), "utf8").digest("hex");
 const claveAdmin = () => process.env.CONTRATOS_CLAVE || process.env.CUESTIONARIO_CLAVE || "";
@@ -89,6 +91,7 @@ export default async (req) => {
     if (ver !== clave) return json({ error: "Clave incorrecta." }, 403);
     return json({
       nda: firma, respuesta: await leer(K_RESP), comentarios: (await leer(K_COM)) || [],
+      visitas: (await leer(K_VIS)) || [],
       hash_nda_actual: HASH_NDA, hash_oferta_actual: HASH_OFERTA
     });
   }
@@ -96,6 +99,7 @@ export default async (req) => {
   if (req.method === "GET") {
     /* v1.1: sin NDA — la oferta se entrega directo. El cierre por seguridad sigue vigente. */
     if (firma?.archivado) return json({ archivado: true });
+    if (url.searchParams.get("visita") === "1") await registrarVisita(req);
     return json({ oferta: oferta(), contraparte: CONTRAPARTE, firma: publica(firma), respuesta: publica(await leer(K_RESP)) });
   }
 
@@ -104,6 +108,18 @@ export default async (req) => {
   let b;
   try { b = await req.json(); } catch { return json({ error: "No se pudo leer el envío." }, 400); }
   if (limpiar(b.sitio_web)) return json({ ok: true });   // trampa para robots
+
+  /* ── cuánto leyó (lo manda la página al salir; no avisa por correo) ── */
+  if (b.accion === "lectura") {
+    const lista = (await leer(K_VIS)) || [];
+    const ult = lista[lista.length - 1];
+    if (ult) {
+      ult.segundos = Math.max(ult.segundos || 0, Math.min(Number(b.segundos) || 0, 86400));
+      ult.hasta = limpiar(b.hasta, 60) || ult.hasta || null;
+      await guardar(K_VIS, lista);
+    }
+    return json({ ok: true });
+  }
 
   /* ── reinicio para pruebas ──────────────────────────────────────────── */
   if (b.reiniciar === true) {
@@ -194,5 +210,24 @@ export default async (req) => {
 
   return json({ error: "Acción no válida." }, 400);
 };
+
+async function registrarVisita(req) {
+  const lista = (await leer(K_VIS)) || [];
+  const ahora = Date.now();
+  const ult = lista[lista.length - 1];
+  const nueva = !ult || ahora - Date.parse(ult.el) > ESPERA_AVISO_MS;
+  if (nueva) {
+    const ev = evidencia(req);
+    lista.push({ el: new Date(ahora).toISOString(), ...ev, segundos: 0, hasta: null });
+    await guardar(K_VIS, lista.slice(-200));
+    const hora = new Date(ahora).toLocaleString("es-EC", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" });
+    const resumen = lista.slice(0, -1).filter((v) => v.segundos).map((v) => `- ${v.el.slice(0, 16).replace("T", " ")} UTC: ${Math.round(v.segundos / 60)} min, llegó hasta «${v.hasta || "?"}»`);
+    await avisar(`👀 Steve abrió la propuesta de Gurumba LIVE (visita ${lista.length})`, [
+      `Abrió gadamax.com/live/steve el ${hora} (hora de Chicago).`,
+      `Visita número ${lista.length}. IP ${ev.ip || "?"} · ${ev.navegador || "?"}`,
+      ...(resumen.length ? ["", "Visitas anteriores:", ...resumen] : [])
+    ]);
+  }
+}
 
 export const config = { path: "/api/live/steve" };

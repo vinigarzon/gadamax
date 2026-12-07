@@ -695,7 +695,13 @@ function animar() {
 /* ═══════════════════════ arranque ═══════════════════════ */
 (async () => {
   let d;
-  try { d = await (await fetch(API, { cache: "no-store" })).json(); }
+  /* Aviso de visita a Gadamax. Abrir una vez con ?yo=1 marca este navegador como de Gadamax y deja de avisar. */
+  let yo = false;
+  try {
+    if (new URLSearchParams(location.search).get("yo") === "1") localStorage.setItem("gx_yo", "1");
+    yo = localStorage.getItem("gx_yo") === "1";
+  } catch {}
+  try { d = await (await fetch(API + (yo ? "" : "?visita=1"), { cache: "no-store" })).json(); }
   catch { $("#cuerpo").innerHTML = '<div class="estado-caja e-err">No se pudo cargar la página. Recárgala en un momento.</div>'; return; }
   if (d.archivado) {
     $("#titTop").textContent = "Documento cerrado";
@@ -708,7 +714,26 @@ function animar() {
   FIRMA = d.firma; OF = d.oferta; RESP = d.respuesta;
   if (d.contraparte?.nombre) NOMBRE = d.contraparte.nombre;
   abrirOferta(false);
+  if (!yo) seguirLectura();
 })();
+
+/* Cuánto tiempo estuvo y hasta qué sección llegó; se manda al salir de la página. */
+function seguirLectura() {
+  const t0 = Date.now(); let hasta = "Portada", max = 0;
+  const secciones = [...document.querySelectorAll("#oferta section")];
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+    for (const en of ents) if (en.isIntersecting) {
+      const i = secciones.indexOf(en.target), e = en.target.querySelector(".eyebrow");
+      if (i > max && e) { max = i; hasta = e.textContent.trim(); }
+    }
+  }, { threshold: 0.3 }) : null;
+  secciones.forEach((s) => io?.observe(s));
+  const enviar = () => {
+    const cuerpo = JSON.stringify({ accion: "lectura", segundos: Math.round((Date.now() - t0) / 1000), hasta });
+    try { navigator.sendBeacon(API, new Blob([cuerpo], { type: "application/json" })); } catch {}
+  };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") enviar(); });
+}
 </script>
 </body>
 </html>
