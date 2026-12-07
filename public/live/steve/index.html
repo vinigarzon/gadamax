@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Gurumba LIVE · Propuesta confidencial · Gadamax</title>
+<title>Gurumba LIVE · Propuesta para Steve Baltodano</title>
 <meta name="description" content="Propuesta confidencial de Gadamax.">
 <link rel="icon" href="/assets/images/brand-logo-gadamax.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,18 +281,18 @@ footer.pie button{background:none;border:1px solid var(--g-linea);color:var(--g-
       <a class="marca-g" href="https://www.gadamax.com"><img src="/assets/images/brand-logo-gadamax.png" alt=""><b>Gadamax</b></a>
       <span class="x">×</span>
       <span class="pill-logo"><img src="/assets/images/portfolio-gurumba-logo.png" alt="Gurumba"></span>
-      <span class="para">Confidencial · para Steve Baltodano</span>
+      <span class="para">Para Steve Baltodano</span>
     </div>
-    <h1 id="titTop">Steve, antes de mostrarte la oferta, un acuerdo de confidencialidad</h1>
-    <p class="sub" id="subTop">La oferta trae números, el modelo y quiénes son nuestros gurus. Por eso primero firmamos este acuerdo mutuo. Toma dos minutos y protege a los dos.</p>
-    <div class="pasos-top"><span class="on" id="p1">1 · Confidencialidad</span><span id="p2">2 · La oferta</span><span id="p3">3 · Tu respuesta</span></div>
+    <h1 id="titTop">Gurumba LIVE</h1>
+    <p class="sub" id="subTop">Cargando la propuesta…</p>
+    
   </div>
 </header>
 
 <main class="nda" id="zonaNda">
   <div class="wrap">
     <div id="avisos"></div>
-    <div id="cuerpo"><div class="porque">Cargando el acuerdo…</div></div>
+    <div id="cuerpo"></div>
   </div>
 </main>
 
@@ -304,7 +304,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":
 const fFecha = (iso) => new Date(iso).toLocaleString("es-CR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
 const usd = (n) => (n < 0 ? "−" : "") + "USD " + Math.round(Math.abs(n)).toLocaleString("es-CR").replace(/ | /g, ".");
 const API = "/api/live/steve";
-let NDA = null, FIRMA = null, OF = null, RESP = null;
+let NDA = null, FIRMA = null, OF = null, RESP = null, NOMBRE = "Steve Baltodano";
 
 /* ═══════════════════════ NDA ═══════════════════════ */
 function bloqueFirmado(quien, nombre, linea2, linea3, fecha) {
@@ -401,11 +401,10 @@ function abrirOferta(recienFirmado) {
     <div class="luces"><i style="left:22%"></i><i style="left:58%;animation-delay:-3s"></i><i style="left:84%;animation-delay:-6s"></i></div>
     <div class="ancho" style="position:relative">
       <div class="marcas-hero"><img src="/assets/images/brand-logo-gadamax.png" alt="" width="22" height="22"><b>Gadamax</b><span>×</span><span class="pill-logo"><img src="/assets/images/portfolio-gurumba-logo.png" alt="Gurumba"></span></div>
-      <span class="chip"><span class="dot"></span>Oferta confidencial · válida hasta el ${esc(OF.vigencia)}</span>
+      <span class="chip"><span class="dot"></span>Oferta para Steve · válida hasta el ${esc(OF.vigencia)}</span>
       <h1>Gurumba <span class="live">LIVE</span></h1>
       <p class="bajada">${esc(o.bajada)}</p>
-      <p class="para">Una propuesta de <b>Marco Garzón</b> · Gadamax LLC, para <b>${esc(FIRMA.contraparte.nombre)}</b></p>
-      ${recienFirmado ? `<p class="para" style="color:var(--g-verde)">✓ Acuerdo de confidencialidad firmado (${esc(FIRMA.id)}). Gracias, Steve.</p>` : ""}
+      <p class="para">Una propuesta de <b>Vinicio Garzón</b> · Gurumba / Gadamax LLC, para <b>${esc(NOMBRE)}</b></p>
       <a class="bajar" href="#s-tesis">Empecemos ↓</a>
     </div>
   </section>
@@ -546,7 +545,7 @@ function abrirOferta(recienFirmado) {
         <div>Gadamax LLC · 2735 Hassert Blvd, Ste 135 #874, Naperville, IL 60564, EE. UU.<br>
           Gurumba es una marca de Gadamax LLC · <a href="mailto:mvg@gadamax.com">mvg@gadamax.com</a><br>
           <span class="mono">Oferta v${esc(OF.version)} · ${esc(OF.fecha)} · huella ${esc(OF.hash.slice(0, 16))}…</span></div>
-        <div><button type="button" id="b-nda">Ver el acuerdo firmado</button><button type="button" onclick="window.print()">Guardar en PDF</button></div>
+        <div><button type="button" onclick="window.print()">Guardar en PDF</button></div>
       </div>
       <div id="ndaFirmado" class="oculto"></div>
     </div>
@@ -554,12 +553,6 @@ function abrirOferta(recienFirmado) {
 
   $("#oferta").classList.remove("oculto");
   window.scrollTo({ top: 0 });
-  $("#b-nda").onclick = () => {
-    const z = $("#ndaFirmado");
-    if (!z.innerHTML) z.innerHTML = htmlNda(FIRMA);
-    z.classList.toggle("oculto");
-    $("#b-nda").textContent = z.classList.contains("oculto") ? "Ver el acuerdo firmado" : "Ocultar el acuerdo";
-  };
   calculadora(e);
   pintarRespuesta();
   animar();
@@ -631,12 +624,12 @@ function formAcepto() {
   $("#formResp").innerHTML = `
     <form class="form-r" id="fSi">
       <label for="s-nombre">Tu nombre</label>
-      <input type="text" id="s-nombre" value="${esc(FIRMA.contraparte.nombre)}">
+      <input type="text" id="s-nombre" value="${esc(NOMBRE)}">
       <div class="previa"><span class="et">Así queda tu firma</span><div class="tinta" id="s-tinta"></div></div>
       <label for="s-com" style="margin-top:12px">Algo que quieras agregar (opcional)</label>
       <textarea id="s-com" placeholder="Por ejemplo, una fecha o un ajuste que quieras conversar en la llamada"></textarea>
       <label class="acepto"><input type="checkbox" id="s-acepta">
-        <span>Acepto esta oferta como base para redactar los contratos del piloto. Entiendo que no es vinculante, salvo la confidencialidad ya firmada y la exclusividad de negociación de 60 días.</span></label>
+        <span>Acepto esta oferta como base para redactar los contratos del piloto. Entiendo que no es vinculante, salvo la exclusividad de negociación de 60 días.</span></label>
       <button class="enviar" type="submit" id="s-btn" disabled>Enviar mi aceptación</button>
       <div id="s-msg"></div>
     </form>`;
@@ -707,13 +700,14 @@ function animar() {
   if (d.archivado) {
     $("#titTop").textContent = "Documento cerrado";
     $("#subTop").textContent = "Este enlace correspondió a una propuesta confidencial que ya fue cerrada.";
-    $(".pasos-top").remove(); $(".marcas .para").remove();
+    $(".marcas .para")?.remove();
     $("#cuerpo").innerHTML = '<div class="sellado"><div class="ic">🔒</div><h2>Contenido no disponible</h2><p>Consultas: mvg@gadamax.com</p></div>';
     return;
   }
-  NDA = d.nda;
-  if (d.firmado) { FIRMA = d.firma; OF = d.oferta; RESP = d.respuesta; abrirOferta(false); }
-  else pintarNda();
+  /* v1.1: sin NDA — la oferta se abre directo. */
+  FIRMA = d.firma; OF = d.oferta; RESP = d.respuesta;
+  if (d.contraparte?.nombre) NOMBRE = d.contraparte.nombre;
+  abrirOferta(false);
 })();
 </script>
 </body>

@@ -94,7 +94,8 @@ export function ndaCanonico() {
 
 /* ──────────────────────────── OFERTA ──────────────────────────── */
 
-export const OFERTA_VERSION = "1.0";
+export const OFERTA_VERSION = "1.1";
+/* v1.1 (7 dic 2026): sin NDA; la oferta se abre directo. */
 export const OFERTA_FECHA = "4 de diciembre de 2026";
 export const OFERTA_VIGENCIA = "31 de enero de 2027";
 
@@ -199,13 +200,13 @@ export const OFERTA = {
   },
 
   reglas: [
-    { t: "Los gurus son de Gurumba", c: "Su relación contractual sigue siendo con Gurumba. Como en el acuerdo de confidencialidad que firmaste, no se los lleva nadie a otros eventos durante 24 meses." },
+    { t: "Los gurus son de Gurumba", c: "Cada guru tiene su contrato con Gurumba, y esa relación no se toca: la asociación los invita a sus eventos a través de Gurumba." },
     { t: "Los asistentes", c: "Entran como usuarios de Gurumba; la asociación usa esos datos para sus propios eventos." },
     { t: "Tú como guru", c: "Además de socio, eres guru de Gurumba con las mismas reglas que todos: 70 % para ti en sesiones y cursos." },
     { t: "Mientras negociamos", c: "Durante 60 días desde que aceptes esta base, ninguno de los dos arma eventos de este formato con terceros." }
   ],
 
-  naturaleza: "Esta oferta es la base para redactar los contratos y no es vinculante, salvo la confidencialidad ya firmada y la exclusividad de negociación de 60 días. Los términos definitivos quedan en los contratos que firmemos, revisados por nuestros abogados.",
+  naturaleza: "Esta oferta es la base para redactar los contratos y no es vinculante, salvo la exclusividad de negociación de 60 días. Los términos definitivos quedan en los contratos que firmemos, revisados por nuestros abogados.",
 
   pasos: [
     "Aceptas esta base aquí mismo (o me dejas tus comentarios).",

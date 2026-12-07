@@ -94,10 +94,9 @@ export default async (req) => {
   }
 
   if (req.method === "GET") {
+    /* v1.1: sin NDA — la oferta se entrega directo. El cierre por seguridad sigue vigente. */
     if (firma?.archivado) return json({ archivado: true });
-    const base = { nda: nda(), firmado: Boolean(firma), firma: publica(firma) };
-    if (!firma) return json(base);
-    return json({ ...base, oferta: oferta(), respuesta: publica(await leer(K_RESP)) });
+    return json({ oferta: oferta(), contraparte: CONTRAPARTE, firma: publica(firma), respuesta: publica(await leer(K_RESP)) });
   }
 
   if (req.method !== "POST") return json({ error: "Método no permitido." }, 405);
@@ -146,7 +145,6 @@ export default async (req) => {
 
   /* ── responder la oferta ────────────────────────────────────────────── */
   if (b.accion === "responder") {
-    if (!firma) return json({ error: "Primero se firma el acuerdo de confidencialidad." }, 403);
     const decision = b.decision === "acepto" ? "acepto" : b.decision === "comentarios" ? "comentarios" : null;
     if (!decision) return json({ error: "Respuesta no válida." }, 400);
     const comentario = limpiar(b.comentario, 4000);
@@ -188,10 +186,10 @@ export default async (req) => {
   if (b.cerrar === true || b.cerrar === false) {
     const clave = claveAdmin();
     if (!clave || b.clave !== clave) return json({ error: "Clave incorrecta." }, 403);
-    if (!firma) return json({ error: "No hay acuerdo firmado." }, 400);
-    firma.archivado = b.cerrar;
-    await guardar(K_NDA, firma);
-    return json({ ok: true, archivado: firma.archivado });
+    const estado = firma || {};
+    estado.archivado = b.cerrar;
+    await guardar(K_NDA, estado);
+    return json({ ok: true, archivado: estado.archivado });
   }
 
   return json({ error: "Acción no válida." }, 400);
